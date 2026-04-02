@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare HMS - Hospital Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: #1a1a2e; }
+
+        /* Navbar */
+        .landing-navbar {
+            background: #fff;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        .landing-navbar .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #2563eb !important;
+        }
+        .landing-navbar .navbar-brand span { color: #1e293b; }
+        .landing-navbar .nav-link {
+            font-weight: 500;
+            color: #475569 !important;
+            margin: 0 8px;
+            transition: color 0.3s;
+        }
+        .landing-navbar .nav-link:hover,
+        .landing-navbar .nav-link.active { color: #2563eb !important; }
+        .btn-login {
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-login:hover { background: #1d4ed8; color: #fff; }
+        .btn-register {
+            background: transparent;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+            padding: 8px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-register:hover { background: #2563eb; color: #fff; }
+
+        /* Hero */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #e0e7ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(37,99,235,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.15;
+            color: #0f172a;
+        }
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #64748b;
+            line-height: 1.8;
+        }
+        .hero-img {
+            background: #fff;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+            position: relative;
+            min-height: 420px;
+        }
+        .hero-illustration {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            background: linear-gradient(160deg, #eff6ff 0%, #dbeafe 40%, #c7d2fe 100%);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .hero-illustration .building {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 220px;
+            background: linear-gradient(180deg, #2563eb, #1e40af);
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -5px 20px rgba(37,99,235,0.3);
+        }
+        .hero-illustration .building::before {
+            content: '+';
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            color: #fff;
+            font-weight: 800;
+        }
+        .hero-illustration .building-window {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 6px;
+        }
+        .hero-illustration .door {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 70px;
+            background: #f59e0b;
+            border-radius: 25px 25px 0 0;
+        }
+        .float-card {
+            position: absolute;
+            background: #fff;
+            border-radius: 14px;
+            padding: 14px 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: floatUp 3s ease-in-out infinite;
+            z-index: 10;
+        }
+        .float-card .card-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+        .float-card .card-info h6 { margin: 0; font-weight: 700; font-size: 0.85rem; }
+        .float-card .card-info p { margin: 0; color: #94a3b8; font-size: 0.75rem; }
+        .float-card-1 { top: 30px; left: 15px; animation-delay: 0s; }
+        .float-card-2 { top: 30px; right: 15px; animation-delay: 0.5s; }
+        .float-card-3 { bottom: 100px; left: 15px; animation-delay: 1s; }
+        .float-card-4 { bottom: 100px; right: 15px; animation-delay: 1.5s; }
+        @keyframes floatUp {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .pulse-circle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        .pulse-circle::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            width: 30px;
+            height: 30px;
+            border: 2px solid #22c55e;
+            border-radius: 50%;
+            animation: pulseRing 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+        .heartbeat-line {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 60px;
+        }
+        .heartbeat-line svg { width: 100%; height: 100%; }
+        .heartbeat-line path {
+            stroke: #ef4444;
+            stroke-width: 3;
+            fill: none;
+            stroke-dasharray: 400;
+            stroke-dashoffset: 400;
+            animation: drawLine 2s ease-in-out infinite;
+        }
+        @keyframes drawLine {
+            0% { stroke-dashoffset: 400; }
+            50% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -400; }
+        }
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .hero-stat h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #2563eb;
+        }
+        .hero-stat p {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin: 0;
+        }
+
+        /* Features */
+        .features {
+            padding: 100px 0;
+            background: #fff;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .section-title p {
+            font-size: 1.1rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 15px auto 0;
+        }
+        .feature-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 35px;
+            transition: all 0.4s;
+            height: 100%;
+            border: 1px solid #e2e8f0;
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(37,99,235,0.1);
+            border-color: #2563eb;
+        }
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        .feature-icon.blue { background: #dbeafe; color: #2563eb; }
+        .feature-icon.green { background: #dcfce7; color: #16a34a; }
+        .feature-icon.purple { background: #ede9fe; color: #7c3aed; }
+        .feature-icon.orange { background: #ffedd5; color: #ea580c; }
+        .feature-icon.red { background: #fee2e2; color: #dc2626; }
+        .feature-icon.teal { background: #ccfbf1; color: #0d9488; }
+        .feature-card h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .feature-card p {
+            color: #64748b;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Stats */
+        .stats-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1e40af 0%, #7c3aed 100%);
+            color: #fff;
+        }
+        .stat-box { text-align: center; }
+        .stat-box h2 {
+            font-size: 3rem;
+            font-weight: 800;
+        }
+        .stat-box p {
+            font-size: 1rem;
+            opacity: 0.85;
+        }
+
+        /* How it works */
+        .how-it-works {
+            padding: 100px 0;
+            background: #f8fafc;
+        }
+        .step-card {
+            text-align: center;
+            padding: 30px;
+        }
+        .step-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .step-card h4 {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .step-card p {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 0;
+            background: #fff;
+        }
+        .testimonial-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 35px;
+            border: 1px solid #e2e8f0;
+            height: 100%;
+        }
+        .testimonial-card .stars { color: #f59e0b; margin-bottom: 15px; }
+        .testimonial-card p {
+            color: #475569;
+            font-size: 1rem;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #2563eb;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        .testimonial-author h6 { margin: 0; font-weight: 600; }
+        .testimonial-author span { color: #94a3b8; font-size: 0.85rem; }
+
+        /* CTA */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #fff;
+            text-align: center;
+        }
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+        .cta-section p {
+            font-size: 1.1rem;
+            opacity: 0.7;
+            margin-bottom: 30px;
+        }
+        .btn-cta {
+            background: #2563eb;
+            color: #fff;
+            padding: 14px 40px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: none;
+            transition: all 0.3s;
+        }
+        .btn-cta:hover { background: #1d4ed8; color: #fff; transform: translateY(-2px); }
+
+        /* Footer */
+        .landing-footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 60px 0 30px;
+        }
+        .landing-footer h5 {
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .landing-footer a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .landing-footer a:hover { color: #2563eb; }
+        .footer-bottom {
+            border-top: 1px solid #1e293b;
+            padding-top: 25px;
+            margin-top: 40px;
+        }
+        .social-links a {
+            display: inline-block !important;
+            margin-right: 15px !important;
+            margin-bottom: 0 !important;
+            font-size: 1.2rem;
+        }
+
+        /* Login Modal */
+        .modal-content {
+            border-radius: 16px;
+            border: none;
+        }
+        .modal-header {
+            border-bottom: none;
+            padding: 30px 30px 0;
+        }
+        .modal-header .modal-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        .modal-body { padding: 20px 30px 30px; }
+        .modal-footer {
+            border-top: none;
+            padding: 0 30px 25px;
+            justify-content: center;
+        }
+        .form-control {
+            border-radius: 10px;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+        }
+        .form-control:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+        .btn-submit {
+            background: #2563eb;
+            color: #fff;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            border: none;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        .btn-submit:hover { background: #1d4ed8; color: #fff; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero-stats { flex-direction: column; gap: 20px; }
+            .section-title h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg landing-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}"><i class="fas fa-heartbeat"></i> Medi<span>Care</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="{% url 'home' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+                <div class="d-flex gap-2">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'dashboard' %}" class="btn btn-login"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="{% url 'logout' %}" class="btn btn-register"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    {% else %}
+                        <button class="btn btn-login" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="fas fa-sign-in-alt"></i> Login</button>
+                        <a href="{% url 'register' %}" class="btn btn-register"><i class="fas fa-user-plus"></i> Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-sign-in-alt text-primary"></i> Sign In</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    {% if login_error %}
+                    <div class="alert alert-danger">{{ login_error }}</div>
+                    {% endif %}
+                    <form method="post" action="{% url 'login' %}">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label">Username</label>
+                            <input type="text" name="username" class="form-control" placeholder="Enter your username" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" name="password" class="form-control" placeholder="Enter your password" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="remember">
+                            <label class="form-check-label" for="remember">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn-submit"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <p class="mb-0">Don't have an account? <a href="{% url 'register' %}" class="text-primary fw-semibold">Register here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1>Modern <span class="highlight">Hospital Management</span> Made Simple</h1>
+                    <p class="mt-4">Streamline your healthcare operations with our all-in-one platform. Manage patients, doctors, appointments, billing, and medical records effortlessly.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'dashboard' %}" class="btn btn-login btn-lg px-4"><i class="fas fa-tachometer-alt"></i> Go to Dashboard</a>
+                        {% else %}
+                            <a href="{% url 'register' %}" class="btn btn-login btn-lg px-4"><i class="fas fa-rocket"></i> Get Started Free</a>
+                            <button class="btn btn-register btn-lg px-4" data-bs-toggle="modal" data-bs-target="#loginModal"><i class="fas fa-play-circle"></i> Login</button>
+                        {% endif %}
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <h3>10000</h3>
+                            <p>Patients Managed</p>
+                        </div>
+                        <div class="hero-stat">
+                            <h3>500</h3>
+                            <p>Doctors</p>
+                        </div>
+                        <div class="hero-stat">
+                            <h3>99.9%</h3>
+                            <p>Uptime</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0">
+                    <div class="hero-img">
+                        <div class="hero-illustration">
+                            <!-- Hospital Building -->
+                            <div class="building">
+                                <div class="building-window" style="top: 90px; left: 25px;"></div>
+                                <div class="building-window" style="top: 90px; right: 25px;"></div>
+                                <div class="building-window" style="top: 140px; left: 25px;"></div>
+                                <div class="building-window" style="top: 140px; right: 25px;"></div>
+                                <div class="door"></div>
+                            </div>
+
+                            <!-- Floating Cards -->
+                            <div class="float-card float-card-1">
+                                <div class="card-icon" style="background: #dbeafe; color: #2563eb;"><i class="fas fa-user-md"></i></div>
+                                <div class="card-info">
+                                    <h6>Dr. Sarah</h6>
+                                    <p>Cardiologist</p>
+                                </div>
+                                <div class="pulse-circle" style="top: 10px; right: 10px;"></div>
+                            </div>
+                            <div class="float-card float-card-2">
+                                <div class="card-icon" style="background: #dcfce7; color: #16a34a;"><i class="fas fa-calendar-check"></i></div>
+                                <div class="card-info">
+                                    <h6>24 Appointments</h6>
+                                    <p>Today</p>
+                                </div>
+                            </div>
+                            <div class="float-card float-card-3">
+                                <div class="card-icon" style="background: #fef3c7; color: #f59e0b;"><i class="fas fa-procedures"></i></div>
+                                <div class="card-info">
+                                    <h6>156 Patients</h6>
+                                    <p>This Month</p>
+                                </div>
+                            </div>
+                            <div class="float-card float-card-4">
+                                <div class="card-icon" style="background: #ede9fe; color: #7c3aed;"><i class="fas fa-file-invoice-dollar"></i></div>
+                                <div class="card-info">
+                                    <h6>$12,450</h6>
+                                    <p>Revenue</p>
+                                </div>
+                            </div>
+
+                            <!-- Heartbeat Line -->
+                            <div class="heartbeat-line">
+                                <svg viewBox="0 0 300 60">
+                                    <path d="M0,30 L60,30 L75,10 L90,50 L105,5 L120,55 L135,20 L150,30 L300,30"></path>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Everything You Need to Manage Your Hospital</h2>
+                <p>Powerful features designed to help healthcare providers deliver better patient care while improving operational efficiency.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon blue"><i class="fas fa-users"></i></div>
+                        <h4>Patient Management</h4>
+                        <p>Complete patient records with medical history, allergies, blood group, and emergency contacts all in one place.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon green"><i class="fas fa-user-md"></i></div>
+                        <h4>Doctor Management</h4>
+                        <p>Manage doctor profiles, specializations, departments, availability, and consultation fees with ease.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon purple"><i class="fas fa-calendar-alt"></i></div>
+                        <h4>Appointment Scheduling</h4>
+                        <p>Effortless appointment booking with real-time scheduling, status tracking, and conflict detection.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon orange"><i class="fas fa-file-medical"></i></div>
+                        <h4>Medical Records</h4>
+                        <p>Digital medical records with diagnosis, treatment plans, prescriptions, and doctor notes.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon red"><i class="fas fa-receipt"></i></div>
+                        <h4>Billing & Invoicing</h4>
+                        <p>Automated billing with tax calculation, discounts, payment tracking, and invoice generation.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon teal"><i class="fas fa-building"></i></div>
+                        <h4>Department Management</h4>
+                        <p>Organize your hospital into departments and assign doctors to streamline operations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 col-6">
+                    <div class="stat-box">
+                        <h2>10,000+</h2>
+                        <p>Patients Registered</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-box">
+                        <h2>500+</h2>
+                        <p>Expert Doctors</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-box">
+                        <h2>50,000+</h2>
+                        <p>Appointments</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-box">
+                        <h2>100+</h2>
+                        <p>Hospitals</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>How It Works</h2>
+                <p>Get started in just 3 simple steps and transform your hospital management.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h4>Create Account</h4>
+                        <p>Sign up for free and set up your hospital profile with departments and staff information.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h4>Add Your Data</h4>
+                        <p>Register patients, add doctors, set up departments, and configure your hospital settings.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h4>Start Managing</h4>
+                        <p>Schedule appointments, track medical records, generate bills, and monitor everything from the dashboard.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Users Say</h2>
+                <p>Trusted by healthcare professionals worldwide.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"MediCare HMS transformed how we manage our clinic. Patient records, appointments, and billing are now effortless."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">DR</div>
+                            <div>
+                                <h6>Dr. Rajesh Kumar</h6>
+                                <span>Chief Physician</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"The dashboard gives us a complete overview of our hospital operations. Highly recommended for any healthcare facility."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">SM</div>
+                            <div>
+                                <h6>Sarah Mitchell</h6>
+                                <span>Hospital Administrator</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"Easy to use, fast, and reliable. The medical records feature alone has saved us countless hours of paperwork."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">JP</div>
+                            <div>
+                                <h6>James Peterson</h6>
+                                <span>Medical Director</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Transform Your Hospital?</h2>
+            <p>Join thousands of healthcare providers already using MediCare HMS.</p>
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}" class="btn-cta"><i class="fas fa-tachometer-alt"></i> Go to Dashboard</a>
+            {% else %}
+                <a href="{% url 'register' %}" class="btn-cta"><i class="fas fa-rocket"></i> Get Started Free</a>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="fas fa-heartbeat"></i> MediCare HMS</h5>
+                    <p>Modern hospital management system designed to streamline healthcare operations and improve patient care.</p>
+                    <div class="social-links mt-3">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Quick Links</h5>
+                    <a href="{% url 'home' %}">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="{% url 'about' %}">About Us</a>
+                    <a href="{% url 'contact' %}">Contact</a>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Features</h5>
+                    <a href="#">Patient Management</a>
+                    <a href="#">Doctor Management</a>
+                    <a href="#">Appointments</a>
+                    <a href="#">Billing</a>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Contact Info</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> 123 Healthcare Ave, Medical City</p>
+                    <p><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@medicare-hms.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom text-center">
+                <p class="mb-0">&copy; 2026 MediCare HMS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

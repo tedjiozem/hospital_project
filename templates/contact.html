@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - MediCare HMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: #1a1a2e; }
+        .landing-navbar { background: #fff; box-shadow: 0 2px 20px rgba(0,0,0,0.06); padding: 15px 0; position: fixed; width: 100%; top: 0; z-index: 1000; }
+        .landing-navbar .navbar-brand { font-weight: 800; font-size: 1.5rem; color: #2563eb !important; }
+        .landing-navbar .navbar-brand span { color: #1e293b; }
+        .landing-navbar .nav-link { font-weight: 500; color: #475569 !important; margin: 0 8px; }
+        .landing-navbar .nav-link:hover, .landing-navbar .nav-link.active { color: #2563eb !important; }
+        .btn-login { background: #2563eb; color: #fff; border: none; padding: 8px 24px; border-radius: 8px; font-weight: 600; }
+        .btn-login:hover { background: #1d4ed8; color: #fff; }
+        .btn-register { background: transparent; color: #2563eb; border: 2px solid #2563eb; padding: 8px 24px; border-radius: 8px; font-weight: 600; }
+        .btn-register:hover { background: #2563eb; color: #fff; }
+        .page-hero { padding: 140px 0 60px; background: linear-gradient(135deg, #1e40af 0%, #7c3aed 100%); color: #fff; text-align: center; }
+        .page-hero h1 { font-size: 3rem; font-weight: 800; }
+        .page-hero p { opacity: 0.85; font-size: 1.1rem; }
+        .contact-section { padding: 80px 0; }
+        .contact-card { background: #f8fafc; border-radius: 16px; padding: 35px; text-align: center; border: 1px solid #e2e8f0; height: 100%; }
+        .contact-icon { width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 15px; background: #dbeafe; color: #2563eb; }
+        .contact-card h5 { font-weight: 700; margin-bottom: 10px; }
+        .contact-card p { color: #64748b; margin: 0; }
+        .contact-form { background: #fff; border-radius: 16px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+        .contact-form h3 { font-weight: 700; margin-bottom: 25px; }
+        .form-control, .form-select { border-radius: 10px; padding: 12px 16px; border: 1px solid #e2e8f0; }
+        .form-control:focus, .form-select:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+        .btn-send { background: #2563eb; color: #fff; padding: 14px 40px; border-radius: 10px; font-weight: 600; border: none; }
+        .btn-send:hover { background: #1d4ed8; color: #fff; }
+        .landing-footer { background: #0f172a; color: #94a3b8; padding: 60px 0 30px; }
+        .landing-footer h5 { color: #fff; font-weight: 700; margin-bottom: 20px; }
+        .landing-footer a { color: #94a3b8; text-decoration: none; display: block; margin-bottom: 8px; }
+        .landing-footer a:hover { color: #2563eb; }
+        .footer-bottom { border-top: 1px solid #1e293b; padding-top: 25px; margin-top: 40px; }
+        .social-links a { display: inline-block !important; margin-right: 15px !important; margin-bottom: 0 !important; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg landing-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}"><i class="fas fa-heartbeat"></i> Medi<span>Care</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="{% url 'contact' %}">Contact</a></li>
+                </ul>
+                <div class="d-flex gap-2">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'dashboard' %}" class="btn btn-login"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="{% url 'logout' %}" class="btn btn-register"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="btn btn-login"><i class="fas fa-sign-in-alt"></i> Login</a>
+                        <a href="{% url 'register' %}" class="btn btn-register"><i class="fas fa-user-plus"></i> Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p>We'd love to hear from you. Get in touch with us.</p>
+        </div>
+    </section>
+
+    <section class="contact-section">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <h5>Our Location</h5>
+                        <p>123 Healthcare Avenue<br>Medical City, MC 10001</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <h5>Phone Number</h5>
+                        <p>+1 (555) 123-4567<br>+1 (555) 987-6543</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <h5>Email Address</h5>
+                        <p>info@medicare-hms.com<br>support@medicare-hms.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-form">
+                        <h3><i class="fas fa-paper-plane text-primary"></i> Send Us a Message</h3>
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" placeholder="Your full name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" placeholder="Your email" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Subject</label>
+                                <select class="form-select">
+                                    <option>General Inquiry</option>
+                                    <option>Technical Support</option>
+                                    <option>Sales</option>
+                                    <option>Feedback</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Message</label>
+                                <textarea class="form-control" rows="5" placeholder="Write your message here..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-send"><i class="fas fa-paper-plane"></i> Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="landing-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5><i class="fas fa-heartbeat"></i> MediCare HMS</h5>
+                    <p>Modern hospital management system designed to streamline healthcare operations.</p>
+                    <div class="social-links mt-3">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Quick Links</h5>
+                    <a href="{% url 'home' %}">Home</a>
+                    <a href="{% url 'about' %}">About Us</a>
+                    <a href="{% url 'contact' %}">Contact</a>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>Contact Info</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> 123 Healthcare Ave, Medical City</p>
+                    <p><i class="fas fa-phone me-2"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@medicare-hms.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom text-center">
+                <p class="mb-0">&copy; 2026 MediCare HMS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

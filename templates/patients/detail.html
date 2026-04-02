@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ patient.full_name }} - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-user"></i> {{ patient.full_name }}</h2>
+    <div>
+        <a href="{% url 'patient_edit' patient.pk %}" class="btn btn-primary">
+            <i class="fas fa-edit"></i> Edit
+        </a>
+        <a href="{% url 'patient_list' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="detail-section">
+            <h5><i class="fas fa-info-circle"></i> Personal Information</h5>
+            <table class="table table-borderless">
+                <tr><th>Full Name</th><td>{{ patient.full_name }}</td></tr>
+                <tr><th>Gender</th><td>{{ patient.get_gender_display }}</td></tr>
+                <tr><th>Date of Birth</th><td>{{ patient.date_of_birth|date:"M d, Y" }}</td></tr>
+                <tr><th>Phone</th><td>{{ patient.phone }}</td></tr>
+                <tr><th>Email</th><td>{{ patient.email|default:"-" }}</td></tr>
+                <tr><th>Blood Group</th><td>{{ patient.blood_group|default:"-" }}</td></tr>
+                <tr><th>Emergency Contact</th><td>{{ patient.emergency_contact|default:"-" }}</td></tr>
+                <tr><th>Address</th><td>{{ patient.address }}</td></tr>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="detail-section">
+            <h5><i class="fas fa-notes-medical"></i> Medical Information</h5>
+            <table class="table table-borderless">
+                <tr><th>Medical History</th><td>{{ patient.medical_history|default:"None"|linebreaksbr }}</td></tr>
+                <tr><th>Allergies</th><td>{{ patient.allergies|default:"None"|linebreaksbr }}</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="detail-section">
+            <h5><i class="fas fa-calendar"></i> Recent Appointments</h5>
+            {% if appointments %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead><tr><th>Doctor</th><th>Date</th><th>Status</th></tr></thead>
+                        <tbody>
+                            {% for appt in appointments %}
+                            <tr>
+                                <td>{{ appt.doctor.full_name }}</td>
+                                <td>{{ appt.appointment_date|date:"M d, Y" }}</td>
+                                <td><span class="badge bg-{% if appt.status == 'scheduled' %}primary{% elif appt.status == 'completed' %}success{% else %}danger{% endif %}">{{ appt.get_status_display }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted">No appointments.</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="detail-section">
+            <h5><i class="fas fa-file-invoice-dollar"></i> Recent Bills</h5>
+            {% if bills %}
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead><tr><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+                        <tbody>
+                            {% for bill in bills %}
+                            <tr>
+                                <td>${{ bill.total_amount }}</td>
+                                <td>{{ bill.bill_date|date:"M d, Y" }}</td>
+                                <td><span class="badge bg-{% if bill.status == 'paid' %}success{% elif bill.status == 'pending' %}warning{% else %}secondary{% endif %}">{{ bill.get_status_display }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted">No bills.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

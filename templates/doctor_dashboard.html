@@ -1,0 +1,253 @@
+{% extends 'base.html' %}
+
+{% block title %}Doctor Dashboard - MediCare HMS{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2><i class="fas fa-user-md"></i> Doctor Dashboard</h2>
+        <p class="text-muted mb-0">Welcome back, {{ doctor.full_name }}!</p>
+    </div>
+    <div>
+        <span class="badge bg-{% if doctor.is_available %}success{% else %}secondary{% endif %} fs-6">
+            {% if doctor.is_available %}Available{% else %}Unavailable{% endif %}
+        </span>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-md-3 mb-3">
+        <div class="card stat-card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-0">Total Patients</h6>
+                        <h2 class="mb-0">{{ total_patients }}</h2>
+                    </div>
+                    <i class="fas fa-users fa-2x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card stat-card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-0">Completed</h6>
+                        <h2 class="mb-0">{{ completed_appointments }}</h2>
+                    </div>
+                    <i class="fas fa-check-circle fa-2x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card stat-card bg-warning text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-0">Scheduled</h6>
+                        <h2 class="mb-0">{{ pending_appointments }}</h2>
+                    </div>
+                    <i class="fas fa-clock fa-2x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-3">
+        <div class="card stat-card bg-info text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title mb-0">Total Appointments</h6>
+                        <h2 class="mb-0">{{ total_appointments }}</h2>
+                    </div>
+                    <i class="fas fa-calendar-check fa-2x opacity-50"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Today's Appointments -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-calendar-day text-primary"></i> Today's Appointments</h5>
+            </div>
+            <div class="card-body">
+                {% if today_appointments %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for appt in today_appointments %}
+                                <tr>
+                                    <td>{{ appt.patient.full_name }}</td>
+                                    <td>{{ appt.appointment_time|time:"H:i" }}</td>
+                                    <td>
+                                        <span class="badge bg-{% if appt.status == 'scheduled' %}primary{% elif appt.status == 'completed' %}success{% elif appt.status == 'cancelled' %}danger{% else %}secondary{% endif %}">
+                                            {{ appt.get_status_display }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center py-4">No appointments scheduled for today.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Upcoming Appointments -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-calendar-alt text-success"></i> Upcoming Appointments</h5>
+            </div>
+            <div class="card-body">
+                {% if upcoming_appointments %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for appt in upcoming_appointments %}
+                                <tr>
+                                    <td>{{ appt.patient.full_name }}</td>
+                                    <td>{{ appt.appointment_date|date:"M d, Y" }}</td>
+                                    <td>{{ appt.appointment_time|time:"H:i" }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center py-4">No upcoming appointments.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Recent Appointments -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-history text-warning"></i> Recent Appointments</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_appointments %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for appt in recent_appointments %}
+                                <tr>
+                                    <td>{{ appt.patient.full_name }}</td>
+                                    <td>{{ appt.appointment_date|date:"M d, Y" }}</td>
+                                    <td>
+                                        <span class="badge bg-{% if appt.status == 'scheduled' %}primary{% elif appt.status == 'completed' %}success{% elif appt.status == 'cancelled' %}danger{% else %}secondary{% endif %}">
+                                            {{ appt.get_status_display }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center py-4">No appointments yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- My Profile & Medical Records -->
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-user text-info"></i> My Profile</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tr><th>Name</th><td>{{ doctor.full_name }}</td></tr>
+                    <tr><th>Specialization</th><td>{{ doctor.specialization }}</td></tr>
+                    <tr><th>Department</th><td>{{ doctor.department|default:"-" }}</td></tr>
+                    <tr><th>Qualification</th><td>{{ doctor.qualification|default:"-" }}</td></tr>
+                    <tr><th>Experience</th><td>{{ doctor.experience_years }} years</td></tr>
+                    <tr><th>Fee</th><td>${{ doctor.consultation_fee }}</td></tr>
+                    <tr><th>Email</th><td>{{ doctor.email }}</td></tr>
+                    <tr><th>Phone</th><td>{{ doctor.phone|default:"-" }}</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Medical Records I've Created -->
+<div class="row">
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-file-medical text-success"></i> My Medical Records</h5>
+                <a href="{% url 'medical_record_create' %}" class="btn btn-sm btn-primary">
+                    <i class="fas fa-plus"></i> Add Record
+                </a>
+            </div>
+            <div class="card-body">
+                {% if medical_records %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Date</th>
+                                    <th>Diagnosis</th>
+                                    <th>Treatment</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for record in medical_records %}
+                                <tr>
+                                    <td>{{ record.patient.full_name }}</td>
+                                    <td>{{ record.date|date:"M d, Y" }}</td>
+                                    <td>{{ record.diagnosis|truncatewords:10 }}</td>
+                                    <td>{{ record.treatment|truncatewords:10 }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="text-muted text-center py-4">No medical records created yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
